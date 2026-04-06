@@ -1,0 +1,42 @@
+[package]
+name = "brainvision"
+version = "0.0.1"
+edition = "2021"
+description = "Rust library and TUI for Brain Products BrainVision RDA EEG streams over TCP/IP"
+keywords = ["eeg", "brainvision", "brainproducts", "rda", "bci"]
+authors = ["Eugene Hauptmann"]
+license-file = "LICENSE"
+homepage = "https://github.com/eugenehp/brainvision-rs"
+repository = "https://github.com/eugenehp/brainvision-rs"
+documentation = "https://docs.rs/brainvision"
+readme = "README.md"
+
+[features]
+default = ["tui", "dsp", "verify", "sandbox"]
+tui = ["dep:ratatui", "dep:crossterm"]
+dsp = []
+verify = []
+sandbox = []
+async = ["dep:tokio"]
+
+[lib]
+name = "brainvision"
+path = "src/lib.rs"
+
+[[bin]]
+name = "brainvision"
+path = "src/main.rs"
+
+[[bin]]
+name = "brainvision-tui"
+path = "src/bin/tui.rs"
+required-features = ["tui"]
+
+[dependencies]
+thiserror = "2"
+log = "0.4"
+env_logger = "0.11"
+libc = "0.2"
+ratatui = { version = "0.30", features = ["crossterm"], optional = true }
+crossterm = { version = "0.29", optional = true }
+tokio = { version = "1", features = ["net", "io-util"], optional = true }
